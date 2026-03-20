@@ -1,0 +1,5 @@
+package com.sarvabites.dto;
+
+public class TransactionDTO {
+
+}

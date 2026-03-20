@@ -1,0 +1,5 @@
+package com.sarvabites.util;
+
+public class PasswordValidator {
+
+}

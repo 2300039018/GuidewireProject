@@ -1,0 +1,5 @@
+package com.sarvabites.controller;
+
+public class AuthController {
+
+}

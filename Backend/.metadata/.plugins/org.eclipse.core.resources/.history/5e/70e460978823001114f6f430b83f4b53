@@ -1,0 +1,5 @@
+package com.sarvabites.entity;
+
+public class User {
+
+}

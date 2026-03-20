@@ -1,0 +1,86 @@
+package com.sarvabites.service;
+
+import com.sarvabites.dto.SignupRequest;
+import com.sarvabites.entity.User;
+import com.sarvabites.repository.UserRepository;
+import com.sarvabites.util.PasswordValidator;
+import org.springframework.stereotype.Service;
+import com.sarvabites.dto.LoginRequest;
+
+@Service
+public class AuthService {
+
+    private UserRepository repo;
+    private OtpService otpService;
+
+    public AuthService(UserRepository repo, OtpService otpService) {
+        this.repo = repo;
+        this.otpService = otpService;
+    }
+
+    public String signup(SignupRequest request) {
+
+        if (repo.findByUsername(request.getUsername()).isPresent()) {
+            return "Username already exists";
+        }
+
+        if (repo.findByPhone(request.getPhone()).isPresent()) {
+            return "Phone already exists";
+        }
+
+        if (!request.getPassword().equals(request.getRetypePassword())) {
+            return "Passwords do not match";
+        }
+
+        if (!PasswordValidator.isValid(request.getPassword())) {
+            return "Password must contain uppercase, lowercase, number (6-15 chars)";
+        }
+
+        String otp = otpService.generateOtp(request.getPhone());
+
+        return "OTP generated: " + otp;
+    }
+
+    public String verify(SignupRequest request, String otp) {
+
+        if (!otpService.verifyOtp(request.getPhone(), otp)) {
+            return "Invalid OTP";
+        }
+
+        User user = new User();
+        user.setName(request.getName());
+        user.setUsername(request.getUsername());
+        user.setPhone(request.getPhone());
+        user.setPassword(request.getPassword());
+        user.setVerified(true);
+
+        repo.save(user);
+
+        return "User registered successfully";
+    }
+    
+    public String login(LoginRequest request) {
+
+        // 🔴 ADMIN LOGIN (HARDCODED)
+        if (request.getUsername().equals("admin") && request.getPassword().equals("Admin@123")) {
+            return "Admin login successful";
+        }
+
+        // 🔵 USER LOGIN
+        User user = repo.findByUsername(request.getUsername()).orElse(null);
+
+        if (user == null) {
+            return "User not found";
+        }
+
+        if (!user.isVerified()) {
+            return "User not verified (complete OTP)";
+        }
+
+        if (!user.getPassword().equals(request.getPassword())) {
+            return "Invalid password";
+        }
+
+        return "User login successful";
+    }
+}

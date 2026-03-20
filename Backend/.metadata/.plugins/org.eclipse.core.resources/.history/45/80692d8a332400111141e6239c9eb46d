@@ -1,0 +1,17 @@
+package com.sarvabites.dto;
+
+public class ClaimRequest {
+    private String appName;
+    private String location;
+    private String complaintType;
+    
+    // Getters and Setters
+    public String getAppName() { return appName; }
+    public void setAppName(String appName) { this.appName = appName; }
+    
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+    
+    public String getComplaintType() { return complaintType; }
+    public void setComplaintType(String complaintType) { this.complaintType = complaintType; }
+}

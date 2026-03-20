@@ -1,0 +1,5 @@
+package com.sarvabites.repository;
+
+public class WalletTransactionRepository {
+
+}

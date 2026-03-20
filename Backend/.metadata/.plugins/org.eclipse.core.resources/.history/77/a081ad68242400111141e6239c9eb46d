@@ -1,0 +1,33 @@
+package com.sarvabites.controller;
+
+import com.sarvabites.dto.SignupRequest;
+import com.sarvabites.service.AuthService;
+import org.springframework.web.bind.annotation.*;
+import com.sarvabites.dto.LoginRequest;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    private AuthService service;
+
+    public AuthController(AuthService service) {
+        this.service = service;
+    }
+
+    @PostMapping("/signup")
+    public String signup(@RequestBody SignupRequest request) {
+        return service.signup(request);
+    }
+
+    @PostMapping("/verify")
+    public String verify(@RequestBody SignupRequest request,
+                         @RequestParam String otp) {
+        return service.verify(request, otp);
+    }
+    
+    @PostMapping("/login")
+    public String login(@RequestBody LoginRequest request) {
+        return service.login(request);
+    }
+}

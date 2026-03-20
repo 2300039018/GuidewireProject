@@ -1,0 +1,53 @@
+package com.sarvabites.service;
+
+import com.sarvabites.dto.WeatherDTO;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class WeatherService {
+
+    private final String API_KEY = "YOUR_OPENWEATHER_API_KEY"; // Get from https://openweathermap.org/api
+    private final String BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+
+    public WeatherDTO getWeatherForLocation(String location) {
+        // For demo purposes, returning mock data
+        // In production, uncomment the API call below
+        
+        WeatherDTO weather = new WeatherDTO();
+        weather.setLocation(location);
+        weather.setTemperature(24.5);
+        weather.setCondition("Partly Cloudy");
+        weather.setHumidity(65);
+        weather.setWindSpeed(12.5);
+        weather.setIcon("☁️");
+        
+        return weather;
+        
+        /* Real API implementation:
+        RestTemplate restTemplate = new RestTemplate();
+        String url = String.format("%s?q=%s&appid=%s&units=metric", BASE_URL, location, API_KEY);
+        
+        try {
+            Map<String, Object> response = restTemplate.getForObject(url, Map.class);
+            WeatherDTO weather = new WeatherDTO();
+            
+            Map<String, Object> main = (Map<String, Object>) response.get("main");
+            Map<String, Object> wind = (Map<String, Object>) response.get("wind");
+            List<Map<String, Object>> weather_list = (List<Map<String, Object>>) response.get("weather");
+            
+            weather.setLocation(location);
+            weather.setTemperature((Double) main.get("temp"));
+            weather.setHumidity((Integer) main.get("humidity"));
+            weather.setWindSpeed((Double) wind.get("speed"));
+            weather.setCondition((String) weather_list.get(0).get("description"));
+            weather.setIcon((String) weather_list.get(0).get("icon"));
+            
+            return weather;
+        } catch (Exception e) {
+            // Return mock data if API fails
+            return getMockWeather(location);
+        }
+        */
+    }
+}
